@@ -7,4 +7,4 @@ apps force-stop kar deti hai, lock screen par bhi. Shizuku/kirizuku shell
 Default whitelist sirf kirizuku + khud app (user ka hukm 2026-12-14).
 System apps kabhi kill nahi hotin. Samne chalne wali app bhi nahi.
 
-v1.0.0, package pk.techtonic.batterybooster.debug, minSdk 24, targetSdk 34.
+v1.0.1, package pk.techtonic.batterybooster.debug, minSdk 24, targetSdk 34.
