@@ -267,7 +267,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Battery Booster Deep Sleep v1.0.0 — TECHTONICPK"
+            android:text="Battery Booster Deep Sleep v1.0.1 — TECHTONICPK"
             android:textColor="@color/muted"
             android:textSize="12sp" />
     </LinearLayout>
