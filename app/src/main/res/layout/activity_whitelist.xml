@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Whitelist — Bachani Wali Apps"
+        android:textColor="@color/white"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="جن ایپس پر نشان ہے وہ بند نہیں ہوں گی۔ kirizuku ہمیشہ محفوظ ہے۔"
+        android:textColor="@color/muted"
+        android:textSize="15sp" />
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/card_bg"
+        android:hint="App dhoondein / تلاش کریں"
+        android:padding="12dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/muted" />
+
+    <TextView
+        android:id="@+id/tvWlCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/teal"
+        android:textSize="15sp" />
+
+    <ListView
+        android:id="@+id/listApps"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:divider="#1D3363"
+        android:dividerHeight="1dp" />
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/btn_teal"
+        android:text="WAPAS / واپس"
+        android:textColor="@color/navy"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+</LinearLayout>
