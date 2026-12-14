@@ -17,12 +17,16 @@ class DeepSleepService : Service() {
     @Volatile private var running = false
     private var thread: Thread? = null
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         createChannel()
-        startForeground(NOTIF_ID, buildNotification("Deep Sleep ON hai / جاری ہے"))
+        startForeground(NOTIF_ID, buildNotification(getString(R.string.notif_on)))
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -35,24 +39,28 @@ class DeepSleepService : Service() {
 
     private fun loop() {
         while (running && Prefs.isEnabled(this)) {
-            // Wakelock sirf sweep ke doran, phir chhor do — khud battery na khaye.
-            // Screen off par CPU so jaye to sweep der se hoga, yeh battery ke
-            // liye acha hai; jagte hi sweep ho jata hai.
+            // Wake lock only for the duration of the sweep, then released,
+            // so the service itself does not drain the battery. With the
+            // screen off the CPU may sleep and the sweep simply happens on
+            // the next wake, which is good for the battery.
             val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
             val wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "BatteryBooster:sweep")
             try {
                 wl.acquire(60_000)
+                // Killer.sweep reads the protected set fresh from Prefs on
+                // every cycle; nothing is cached in this service.
                 val r = Killer.sweep(this)
                 val msg = when {
-                    r.error != null -> "Shizuku band hai — kill ruk gaya / شیزوکو بند ہے"
-                    r.killed.isNotEmpty() -> "Band ki gayin: " + r.killed.size +
-                        " apps (kul " + Prefs.killCount(this) + ")"
-                    else -> "Deep Sleep ON hai / جاری ہے"
+                    r.error != null -> getString(R.string.notif_shizuku_off)
+                    r.killed.isNotEmpty() -> getString(
+                        R.string.notif_closed, r.killed.size, Prefs.killCount(this)
+                    )
+                    else -> getString(R.string.notif_on)
                 }
                 val nm = getSystemService(NotificationManager::class.java)
                 nm?.notify(NOTIF_ID, buildNotification(msg))
             } catch (e: Exception) {
-                // agla cycle phir koshish karega
+                // The next cycle will try again.
             } finally {
                 try { if (wl.isHeld) wl.release() } catch (e: Exception) {}
             }
@@ -77,7 +85,8 @@ class DeepSleepService : Service() {
     private fun createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
-                CHANNEL, "Deep Sleep", NotificationManager.IMPORTANCE_LOW
+                CHANNEL, getString(R.string.notif_channel),
+                NotificationManager.IMPORTANCE_LOW
             )
             getSystemService(NotificationManager::class.java)?.createNotificationChannel(ch)
         }
@@ -89,7 +98,7 @@ class DeepSleepService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL)
-            .setContentTitle("Battery Booster Deep Sleep")
+            .setContentTitle(getString(R.string.notif_title))
             .setContentText(text)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentIntent(pi)

@@ -47,7 +47,7 @@ object ShizukuRunner {
      */
     fun runShell(script: String): ShellResult {
         return try {
-            val process = startRemoteProcess(script) ?: return ShellResult(-1, "", "Shizuku binder nahi mila")
+            val process = startRemoteProcess(script) ?: return ShellResult(-1, "", "Shizuku binder not available")
             val out = readAll(process.inputStream)
             val err = readAll(process.errorStream)
             val code = process.waitFor()

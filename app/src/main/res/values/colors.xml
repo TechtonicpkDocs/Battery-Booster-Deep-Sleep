@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="navy">#0A1128</color>
-    <color name="surface">#132247</color>
-    <color name="surface2">#1D3363</color>
-    <color name="teal">#00F2FE</color>
-    <color name="teal2">#4FACFE</color>
+    <color name="navy">#0A192F</color>
+    <color name="surface">#1E3A8A</color>
+    <color name="surface2">#1E3A8A</color>
+    <color name="teal">#64FFDA</color>
+    <color name="teal2">#64FFDA</color>
     <color name="white">#FFFFFF</color>
-    <color name="muted">#A0AEC0</color>
+    <color name="muted">#8892B0</color>
     <color name="amber">#FFB703</color>
     <color name="red">#EF4444</color>
     <color name="green">#10B981</color>

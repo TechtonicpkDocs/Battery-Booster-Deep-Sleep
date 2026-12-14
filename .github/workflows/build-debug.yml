@@ -20,20 +20,45 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Decode fixed signing keystore
+        env:
+          TECHTONICPK_KEYSTORE_BASE64: ${{ secrets.TECHTONICPK_KEYSTORE_BASE64 }}
+        run: |
+          set -e
+          if [ -z "$TECHTONICPK_KEYSTORE_BASE64" ]; then
+            echo "ERROR: secret TECHTONICPK_KEYSTORE_BASE64 is missing or empty." >&2
+            echo "Fixed signing is mandatory; refusing to build with a fallback key." >&2
+            exit 1
+          fi
+          echo "$TECHTONICPK_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/techtonicpk-release.keystore"
+          if [ ! -s "$RUNNER_TEMP/techtonicpk-release.keystore" ]; then
+            echo "ERROR: decoded keystore is empty." >&2
+            exit 1
+          fi
+          echo "Keystore decoded: $(stat -c%s "$RUNNER_TEMP/techtonicpk-release.keystore") bytes"
+
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Build debug APK
+        env:
+          TECHTONICPK_KEYSTORE_PATH: ${{ runner.temp }}/techtonicpk-release.keystore
+          TECHTONICPK_KEYSTORE_PASSWORD: ${{ secrets.TECHTONICPK_KEYSTORE_PASSWORD }}
+          TECHTONICPK_KEY_ALIAS: ${{ secrets.TECHTONICPK_KEY_ALIAS }}
+          TECHTONICPK_KEY_PASSWORD: ${{ secrets.TECHTONICPK_KEY_PASSWORD }}
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Verify APK (badging + contents)
+      - name: Verify APK (badging + signature + contents)
         run: |
           set -e
           APK=app/build/outputs/apk/debug/app-debug.apk
-          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f 2>/dev/null | head -n 1)
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt -type f 2>/dev/null | sort | tail -n 1)
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f 2>/dev/null | sort | tail -n 1)
           {
             echo "=== aapt dump badging ==="
             "$AAPT" dump badging "$APK"
+            echo "=== apksigner verify --print-certs ==="
+            "$APKSIGNER" verify --print-certs "$APK"
             echo "=== apk contents ==="
             unzip -l "$APK"
           } | tee build-info.txt
@@ -41,13 +66,13 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: battery-booster-deep-sleep-v1.0.1-debug
+          name: battery-booster-deep-sleep-v1.1.0-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
       - name: Upload build info
         uses: actions/upload-artifact@v4
         with:
-          name: battery-booster-deep-sleep-v1.0.1-build-info
+          name: battery-booster-deep-sleep-v1.1.0-build-info
           path: build-info.txt
           if-no-files-found: error

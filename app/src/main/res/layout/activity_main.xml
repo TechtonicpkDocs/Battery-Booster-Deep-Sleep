@@ -11,11 +11,37 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- Language switcher: English | Urdu -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnLangEn"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:minWidth="96dp"
+                android:text="@string/lang_english"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnLangUr"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:minWidth="96dp"
+                android:text="@string/lang_urdu"
+                android:textSize="15sp" />
+        </LinearLayout>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Battery Booster Deep Sleep"
+            android:text="@string/app_name"
             android:textColor="@color/white"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -24,7 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="بیٹری بوسٹر ڈیپ سلیپ"
+            android:text="@string/app_subtitle"
             android:textColor="@color/muted"
             android:textSize="16sp" />
 
@@ -33,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="center"
-            android:text="powered by TECHTONICPK (03200989317)"
+            android:text="@string/powered_by"
             android:textColor="@color/muted"
             android:textSize="12sp" />
 
@@ -50,7 +76,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Shizuku/kirizuku band hai — apps kill nahi hongi"
+                android:text="@string/shizuku_off_title"
                 android:textColor="@color/amber"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -58,7 +84,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="شیزوکو بند ہے۔ پہلے kirizuku chalayein, phir yahan Allow dein."
+                android:text="@string/shizuku_off_body"
                 android:textColor="@color/white"
                 android:textSize="14sp" />
 
@@ -68,7 +94,7 @@
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_teal"
-                android:text="Allow dein / اجازت دیں"
+                android:text="@string/btn_allow"
                 android:textColor="@color/navy"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -87,7 +113,7 @@
                 android:background="@drawable/circle_off"
                 android:gravity="center"
                 android:padding="24dp"
-                android:text="DEEP SLEEP OFF\nڈیپ سلیپ بند ہے"
+                android:text="@string/status_off"
                 android:textColor="@color/muted"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -111,7 +137,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Deep Sleep ON/OFF"
+                    android:text="@string/switch_title"
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -119,7 +145,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="آن ہو تو منتخب ایپس کے سوا سب بند"
+                    android:text="@string/switch_subtitle"
                     android:textColor="@color/muted"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -134,7 +160,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Khabardar: ON karne par WhatsApp, Termux, Tailscale sab band ho jayenge — sirf kirizuku aur yeh app chalegi. Message aur mera control ruk jayega. Jo bachana hai whitelist mein daal dein."
+            android:text="@string/warning"
             android:textColor="@color/amber"
             android:textSize="14sp" />
 
@@ -149,7 +175,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Kitni der baad check ho / وقفہ"
+                android:text="@string/interval_title"
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -165,7 +191,7 @@
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:text="15 sec"
+                    android:text="@string/sec_15"
                     android:textColor="@color/white" />
 
                 <RadioButton
@@ -173,7 +199,7 @@
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:text="30 sec"
+                    android:text="@string/sec_30"
                     android:textColor="@color/white" />
 
                 <RadioButton
@@ -181,7 +207,7 @@
                     android:layout_width="0dp"
                     android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:text="60 sec"
+                    android:text="@string/sec_60"
                     android:textColor="@color/white" />
             </RadioGroup>
         </LinearLayout>
@@ -192,7 +218,7 @@
             android:layout_height="64dp"
             android:layout_marginTop="16dp"
             android:background="@drawable/btn_teal"
-            android:text="ABHI SAB BAND KARO / ابھی سب بند کرو"
+            android:text="@string/btn_close_now"
             android:textColor="@color/navy"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -203,9 +229,19 @@
             android:layout_height="64dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/btn_outline"
-            android:text="WHITELIST — BACHANI WALI APPS / محفوظ ایپس"
+            android:text="@string/btn_protected"
             android:textColor="@color/teal"
             android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvProtectedCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/teal"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -220,7 +256,6 @@
                 android:id="@+id/tvCount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Band ki gayi apps: 0"
                 android:textColor="@color/teal"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -229,7 +264,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Aakhri band ki gayi apps / آخری فہرست"
+                android:text="@string/log_title"
                 android:textColor="@color/white"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -239,7 +274,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Abhi kuch band nahi hua."
                 android:textColor="@color/muted"
                 android:textSize="14sp" />
 
@@ -249,7 +283,7 @@
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/btn_outline"
-                android:text="Log saaf karo / فہرست صاف کرو"
+                android:text="@string/btn_clear_log"
                 android:textColor="@color/teal"
                 android:textSize="15sp" />
         </LinearLayout>
@@ -258,7 +292,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Sach: kuch apps band honay ke baad dobara jag sakti hain, Deep Sleep unhen phir band kar dega. System apps kabhi band nahi hotin. Jo app aap samne chala rahe hon woh band nahi hoti."
+            android:text="@string/note_truth"
             android:textColor="@color/muted"
             android:textSize="13sp" />
 
@@ -267,7 +301,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Battery Booster Deep Sleep v1.0.1 — TECHTONICPK"
+            android:text="@string/footer"
             android:textColor="@color/muted"
             android:textSize="12sp" />
     </LinearLayout>

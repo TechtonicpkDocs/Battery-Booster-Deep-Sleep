@@ -10,7 +10,7 @@ object Killer {
 
     data class Result(val killed: List<String>, val error: String?)
 
-    /** Installed user apps (system apps kabhi kill nahi hotin). */
+    /** Installed user applications. System applications are never closed. */
     fun userPackages(ctx: Context): Set<String> {
         val pm = ctx.packageManager
         val out = HashSet<String>()
@@ -26,24 +26,33 @@ object Killer {
         return try {
             val pm = ctx.packageManager
             pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
-        } catch (e: Exception) { pkg }
+        } catch (e: Exception) {
+            if (pkg == "moe.shizuku.privileged.api") "kirizuku (Shizuku)" else pkg
+        }
     }
 
     /**
-     * Ek sweep: running processes dekho, whitelist/system/foreground/self
-     * se bahar wali user apps force-stop kar do. Shell Shizuku se chalta hai.
+     * One sweep: look at the running processes and force-stop every user
+     * application that is not protected, not a system application, not this
+     * application and not the application currently on screen. The shell
+     * runs through Shizuku. The protected set is read fresh from Prefs on
+     * every sweep, so the latest selection is always honoured. [ctx] must
+     * be locale-wrapped so error messages follow the selected language.
      */
     fun sweep(ctx: Context): Result {
         if (!ShizukuRunner.isReady()) {
-            return Result(emptyList(), "Shizuku/kirizuku band hai")
+            return Result(emptyList(), ctx.getString(R.string.err_shizuku_off))
         }
-        // Running process names + foreground app, ek hi shell call mein
+        // Running process names + foreground application, one shell call.
         val probe = ShizukuRunner.runShell(
             "ps -A -o NAME 2>/dev/null; echo __FOCUS__; " +
             "dumpsys window windows 2>/dev/null | grep -m1 mCurrentFocus"
         )
         if (probe.code != 0 && probe.stdout.isBlank()) {
-            return Result(emptyList(), "Shell jawab nahi de raha: " + probe.stderr.take(120))
+            return Result(
+                emptyList(),
+                ctx.getString(R.string.err_shell, probe.stderr.take(120))
+            )
         }
         val parts = probe.stdout.split("__FOCUS__")
         val running = HashSet<String>()
@@ -72,7 +81,10 @@ object Killer {
         val script = targets.joinToString("; ") { "am force-stop $it" } + "; echo __DONE__"
         val res = ShizukuRunner.runShell(script)
         if (!res.stdout.contains("__DONE__")) {
-            return Result(emptyList(), "Force-stop fail: " + res.stderr.take(120))
+            return Result(
+                emptyList(),
+                ctx.getString(R.string.err_force_stop, res.stderr.take(120))
+            )
         }
         val time = SimpleDateFormat("HH:mm", Locale.US).format(Date())
         for (pkg in targets) {

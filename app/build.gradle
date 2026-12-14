@@ -3,6 +3,26 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Fixed signing (same keystore for every build) so each update installs
+// directly over the previous version. The keystore and its credentials
+// come from the environment (GitHub secrets in CI) and are never committed.
+// If they are missing the build FAILS; there is no debug-key fallback.
+def ksPath = System.getenv('TECHTONICPK_KEYSTORE_PATH')
+def ksPassword = System.getenv('TECHTONICPK_KEYSTORE_PASSWORD')
+def keyAlias = System.getenv('TECHTONICPK_KEY_ALIAS')
+def keyPassword = System.getenv('TECHTONICPK_KEY_PASSWORD')
+if (!ksPath || !ksPassword || !keyAlias || !keyPassword) {
+    throw new GradleException(
+        'Fixed signing is not configured: TECHTONICPK_KEYSTORE_PATH, ' +
+        'TECHTONICPK_KEYSTORE_PASSWORD, TECHTONICPK_KEY_ALIAS and ' +
+        'TECHTONICPK_KEY_PASSWORD must all be set. Refusing to build ' +
+        'with a fallback key.')
+}
+if (!file(ksPath).exists()) {
+    throw new GradleException(
+        "Fixed signing keystore not found at TECHTONICPK_KEYSTORE_PATH: ${ksPath}")
+}
+
 android {
     namespace 'pk.techtonic.batterybooster'
     compileSdk 34
@@ -11,17 +31,28 @@ android {
         applicationId "pk.techtonic.batterybooster"
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.1.0"
+    }
+
+    signingConfigs {
+        fixed {
+            storeFile file(ksPath)
+            storePassword ksPassword
+            keyAlias keyAlias
+            keyPassword keyPassword
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.fixed
         }
         debug {
             applicationIdSuffix ".debug"
+            signingConfig signingConfigs.fixed
         }
     }
 

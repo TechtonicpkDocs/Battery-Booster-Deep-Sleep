@@ -1,6 +1,7 @@
 package pk.techtonic.batterybooster
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -14,6 +15,7 @@ import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -21,17 +23,25 @@ class MainActivity : AppCompatActivity() {
     private lateinit var banner: View
     private lateinit var switchMain: Switch
     private lateinit var tvCount: TextView
+    private lateinit var tvProtectedCount: TextView
     private lateinit var tvLog: TextView
     private val handler = Handler(Looper.getMainLooper())
     private var refreshing = false
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        LocaleHelper.bindLanguageToggle(this)
+        LocaleHelper.applyUrduTypography(findViewById(android.R.id.content))
         tvStatus = findViewById(R.id.tvStatus)
         banner = findViewById(R.id.bannerShizuku)
         switchMain = findViewById(R.id.switchMain)
         tvCount = findViewById(R.id.tvCount)
+        tvProtectedCount = findViewById(R.id.tvProtectedCount)
         tvLog = findViewById(R.id.tvLog)
 
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -42,13 +52,14 @@ class MainActivity : AppCompatActivity() {
 
         switchMain.isChecked = Prefs.isEnabled(this)
         switchMain.setOnCheckedChangeListener { _, on ->
+            if (Prefs.isEnabled(this) == on) return@setOnCheckedChangeListener
             Prefs.setEnabled(this, on)
             if (on) {
                 DeepSleepService.start(this)
-                toast("Deep Sleep ON — kirizuku ke siwa sab band hongi")
+                toast(getString(R.string.toast_on))
             } else {
                 DeepSleepService.stop(this)
-                toast("Deep Sleep OFF")
+                toast(getString(R.string.toast_off))
             }
             refresh()
         }
@@ -70,14 +81,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnKillNow).setOnClickListener {
-            toast("Band kar raha hoon...")
+            toast(getString(R.string.toast_closing))
             Thread {
                 val r = Killer.sweep(this)
                 runOnUiThread {
                     when {
                         r.error != null -> toast(r.error)
-                        r.killed.isEmpty() -> toast("Koi app band karne wali nahi mili")
-                        else -> toast(r.killed.size.toString() + " apps band kar di gayin")
+                        r.killed.isEmpty() -> toast(getString(R.string.toast_none))
+                        else -> toast(getString(R.string.toast_closed, r.killed.size))
                     }
                     refresh()
                 }
@@ -120,24 +131,26 @@ class MainActivity : AppCompatActivity() {
         if (switchMain.isChecked != on) switchMain.isChecked = on
         when {
             on && ready -> {
-                tvStatus.text = "DEEP SLEEP ON\nڈیپ سلیپ جاری ہے"
+                tvStatus.text = getString(R.string.status_on)
                 tvStatus.setBackgroundResource(R.drawable.circle_on)
-                tvStatus.setTextColor(0xFF00F2FE.toInt())
+                tvStatus.setTextColor(ContextCompat.getColor(this, R.color.teal))
             }
             on && !ready -> {
-                tvStatus.text = "ON hai lekin\nShizuku band hai"
+                tvStatus.text = getString(R.string.status_on_no_shizuku)
                 tvStatus.setBackgroundResource(R.drawable.circle_warn)
-                tvStatus.setTextColor(0xFFFFB703.toInt())
+                tvStatus.setTextColor(ContextCompat.getColor(this, R.color.amber))
             }
             else -> {
-                tvStatus.text = "DEEP SLEEP OFF\nڈیپ سلیپ بند ہے"
+                tvStatus.text = getString(R.string.status_off)
                 tvStatus.setBackgroundResource(R.drawable.circle_off)
-                tvStatus.setTextColor(0xFFA0AEC0.toInt())
+                tvStatus.setTextColor(ContextCompat.getColor(this, R.color.muted))
             }
         }
-        tvCount.text = "Band ki gayi apps: " + Prefs.killCount(this)
+        tvProtectedCount.text =
+            getString(R.string.protected_count, Prefs.protectedInstalledCount(this))
+        tvCount.text = getString(R.string.closed_count, Prefs.killCount(this))
         val log = Prefs.log(this)
-        tvLog.text = if (log.isBlank()) "Abhi kuch band nahi hua." else log
+        tvLog.text = if (log.isBlank()) getString(R.string.log_empty) else log
     }
 
     private fun toast(msg: String) =
