@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -66,13 +69,38 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: battery-booster-deep-sleep-v1.1.0-debug
+          name: battery-booster-deep-sleep-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
       - name: Upload build info
         uses: actions/upload-artifact@v4
         with:
-          name: battery-booster-deep-sleep-v1.1.0-build-info
+          name: battery-booster-deep-sleep-build-info
           path: build-info.txt
           if-no-files-found: error
+
+      - name: Publish APK as release asset
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -o 'versionName "[^"]*"' app/build.gradle | cut -d'"' -f2)
+          cp app/build/outputs/apk/debug/app-debug.apk "battery-booster-deep-sleep-v${VER}-debug.apk"
+          gh release create "v${VER}" "battery-booster-deep-sleep-v${VER}-debug.apk" build-info.txt --title "v${VER}" --notes "CI build" || gh release upload "v${VER}" "battery-booster-deep-sleep-v${VER}-debug.apk" build-info.txt --clobber
+
+      - name: Push APK to apk-release branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          VER=$(grep -o 'versionName "[^"]*"' app/build.gradle | cut -d'"' -f2)
+          mkdir -p /tmp/apkout
+          cp app/build/outputs/apk/debug/app-debug.apk "/tmp/apkout/battery-booster-deep-sleep-v${VER}-debug.apk"
+          cp build-info.txt /tmp/apkout/
+          git config user.name "ci"
+          git config user.email "ci@techtonicpk.local"
+          git checkout --orphan apk-release
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/apkout/* .
+          git add -A
+          git commit -m "apk v${VER}"
+          git push -f origin apk-release

@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <permission
+        android:name="pk.techtonic.permission.TOGGLE_DEEP_SLEEP"
+        android:protectionLevel="signature" />
     <!-- Shizuku API: without this permission the server rejects calls -->
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
@@ -45,6 +48,15 @@
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <receiver
+            android:name=".ToggleReceiver"
+            android:exported="true"
+            android:permission="pk.techtonic.permission.TOGGLE_DEEP_SLEEP">
+            <intent-filter>
+                <action android:name="pk.techtonic.batterybooster.TOGGLE_DEEP_SLEEP" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".BootReceiver"
