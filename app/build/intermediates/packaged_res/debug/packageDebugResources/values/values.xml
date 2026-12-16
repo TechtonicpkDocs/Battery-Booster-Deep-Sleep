@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amber">#FFB703</color>
+    <color name="green">#10B981</color>
+    <color name="muted">#8892B0</color>
+    <color name="navy">#0A192F</color>
+    <color name="red">#EF4444</color>
+    <color name="surface">#1E3A8A</color>
+    <color name="surface2">#1E3A8A</color>
+    <color name="teal">#64FFDA</color>
+    <color name="teal2">#64FFDA</color>
+    <color name="white">#FFFFFF</color>
+    <string name="always_protected">Always protected</string>
+    <string name="app_name">Battery Booster Deep Sleep</string>
+    <string name="app_subtitle">Deep Sleep service for longer battery life</string>
+    <string name="btn_allow">Grant Permission</string>
+    <string name="btn_back">BACK</string>
+    <string name="btn_clear_log">Clear History</string>
+    <string name="btn_close_now">CLOSE ALL APPLICATIONS NOW</string>
+    <string name="btn_protected">PROTECTED APPLICATIONS</string>
+    <string name="closed_count">Applications closed: %1$d</string>
+    <string name="err_force_stop">Force-stop failed: %1$s</string>
+    <string name="err_shell">The shell is not responding: %1$s</string>
+    <string name="err_shizuku_off">Shizuku (kirizuku) is not running.</string>
+    <string name="footer">Battery Booster Deep Sleep v1.1.0 — TECHTONICPK</string>
+    <string name="interval_title">Check interval</string>
+    <string name="lang_english">English</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="log_empty">Nothing has been closed yet.</string>
+    <string name="log_title">Recently closed applications</string>
+    <string name="note_truth">Please note: some applications may restart after being closed; Deep Sleep will close them again. System applications are never closed, and the application currently on screen is never closed.</string>
+    <string name="notif_channel">Deep Sleep</string>
+    <string name="notif_closed">Closed: %1$d application(s) (total %2$d)</string>
+    <string name="notif_on">Deep Sleep is on.</string>
+    <string name="notif_shizuku_off">Shizuku is not running — closing is paused.</string>
+    <string name="notif_title">Battery Booster Deep Sleep</string>
+    <string name="powered_by">Powered by TECHTONICPK (03200989317)</string>
+    <string name="protected_count">Protected applications: %1$d</string>
+    <string name="sec_15">15 sec</string>
+    <string name="sec_30">30 sec</string>
+    <string name="sec_60">60 sec</string>
+    <string name="shizuku_off_body">Start kirizuku first, then grant permission here.</string>
+    <string name="shizuku_off_title">Shizuku (kirizuku) is not running — applications cannot be closed</string>
+    <string name="status_off">DEEP SLEEP IS OFF</string>
+    <string name="status_on">DEEP SLEEP IS ON</string>
+    <string name="status_on_no_shizuku">ON, but Shizuku is not running</string>
+    <string name="switch_subtitle">When on, every application except protected ones is closed</string>
+    <string name="switch_title">Deep Sleep</string>
+    <string name="toast_closed">%1$d application(s) closed.</string>
+    <string name="toast_closing">Closing applications…</string>
+    <string name="toast_none">No application needed to be closed.</string>
+    <string name="toast_off">Deep Sleep is off.</string>
+    <string name="toast_on">Deep Sleep is on. Only protected applications will keep running.</string>
+    <string name="warning">Warning: when Deep Sleep is on, WhatsApp, Termux and Tailscale will also be closed — only kirizuku, this application and your protected applications keep running. Messages and remote control will stop. Protect any application you need from Protected Applications.</string>
+    <string name="wl_count">Protected: %1$d  |  Total applications: %2$d</string>
+    <string name="wl_search_hint">Search by application name or package</string>
+    <string name="wl_subtitle">Checked applications are never closed. kirizuku and this application are always protected.</string>
+    <string name="wl_title">Protected Applications</string>
+    <style name="Theme.BatteryBooster" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/teal</item>
+        <item name="colorOnPrimary">@color/navy</item>
+        <item name="android:windowBackground">@color/navy</item>
+        <item name="android:statusBarColor">@color/navy</item>
+        <item name="android:navigationBarColor">@color/navy</item>
+    </style>
+</resources>
