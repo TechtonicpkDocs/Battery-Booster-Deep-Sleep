@@ -11,10 +11,22 @@ object Prefs {
     // Always protected by design: kirizuku (the Shizuku provider this app
     // depends on) and this application itself. Everything else is closed
     // unless the user protects it on the Protected Applications screen.
+    // v1.2.1 (owner defect 2026-12-27: Deep Sleep on/off not
+    // happening): the control chain can never be closed by a
+    // sweep, even if the user's stored selection is lost.
+    // kirizuku, itself, Termux, Termux:API, Tailscale, Google
+    // services and the button app are always protected.
     val DEFAULT_WHITELIST = setOf(
         "moe.shizuku.privileged.api",
         "pk.techtonic.batterybooster",
-        "pk.techtonic.batterybooster.debug"
+        "pk.techtonic.batterybooster.debug",
+        "com.termux",
+        "com.termux.api",
+        "com.tailscale.ipn",
+        "com.google.android.gms",
+        "com.google.android.googlequicksearchbox",
+        "pk.techtonic.volumeaudio",
+        "pk.techtonic.volumeaudio.debug"
     )
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE)
@@ -26,7 +38,12 @@ object Prefs {
         sp(ctx).edit().putString("language", lang).apply()
 
     fun isEnabled(ctx: Context): Boolean = sp(ctx).getBoolean("enabled", false)
-    fun setEnabled(ctx: Context, v: Boolean) = sp(ctx).edit().putBoolean("enabled", v).apply()
+    // commit(), not apply(): the button app reads this exact
+    // file back to verify, so the value must be on disk before
+    // the toggle returns. apply() could be lost if the cached
+    // process was killed before the async flush.
+    fun setEnabled(ctx: Context, v: Boolean): Boolean =
+        sp(ctx).edit().putBoolean("enabled", v).commit()
 
     fun intervalSec(ctx: Context): Int = sp(ctx).getInt("interval", 30)
     fun setIntervalSec(ctx: Context, v: Int) = sp(ctx).edit().putInt("interval", v).apply()

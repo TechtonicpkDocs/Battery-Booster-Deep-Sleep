@@ -18,15 +18,40 @@ class ToggleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent?.action != ACTION) return
         val ctx = context.applicationContext
-        val target = !Prefs.isEnabled(ctx)
-        Prefs.setEnabled(ctx, target)
+        // v1.2.1: explicit target state when the sender knows
+        // the current state, so a repeated broadcast can never
+        // toggle twice and cancel itself out.
+        val target = if (intent.hasExtra("target_state"))
+            intent.getBooleanExtra("target_state", false)
+        else !Prefs.isEnabled(ctx)
+        val committed = Prefs.setEnabled(ctx, target)
+        var serviceError = false
         try {
             if (target) DeepSleepService.start(ctx) else DeepSleepService.stop(ctx)
+        } catch (e: Exception) { serviceError = true }
+        val ready = ShizukuRunner.isReady()
+        Prefs.addLog(ctx, "toggle target=" + target +
+            " committed=" + committed + " shizuku=" + ready +
+            " serviceError=" + serviceError)
+        // Ordered-broadcast result: proof back to the button
+        // app that this receiver actually ran, with the real
+        // new state. No result = broadcast never arrived.
+        try {
+            setResultCode(1)
+            setResultData((if (target) "on" else "off") +
+                "|" + (if (ready) "ready" else "noshizuku") +
+                "|" + (if (committed) "committed" else "uncommitted"))
         } catch (e: Exception) {}
-        val msg = if (target)
-            "Deep Sleep on hai. Selected apps ke ilawa sab band honge"
-        else
-            "Deep Sleep off hai. Ab koi bhi app Agent se chal sakti hai"
+        val msg = when {
+            target && !ready ->
+                "Deep Sleep on hai, lekin kirizuku band hai. " +
+                "Apps band nahi hongi. Battery Booster khol kar " +
+                "kirizuku ki ijazat dein"
+            target ->
+                "Deep Sleep on hai. Selected apps ke ilawa sab band honge"
+            else ->
+                "Deep Sleep off hai. Ab koi bhi app Agent se chal sakti hai"
+        }
         val pending = goAsync()
         var tts: TextToSpeech? = null
         tts = TextToSpeech(ctx) { status ->

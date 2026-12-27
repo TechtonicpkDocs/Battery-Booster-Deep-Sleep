@@ -33,7 +33,7 @@
     <string name="btn_clear_log">Clear History</string>
 
     <string name="note_truth">Please note: some applications may restart after being closed; Deep Sleep will close them again. System applications are never closed, and the application currently on screen is never closed.</string>
-    <string name="footer">Battery Booster Deep Sleep v1.1.0 — TECHTONICPK</string>
+    <string name="footer">Battery Booster Deep Sleep v1.2.1 — TECHTONICPK</string>
 
     <string name="toast_on">Deep Sleep is on. Only protected applications will keep running.</string>
     <string name="toast_off">Deep Sleep is off.</string>
