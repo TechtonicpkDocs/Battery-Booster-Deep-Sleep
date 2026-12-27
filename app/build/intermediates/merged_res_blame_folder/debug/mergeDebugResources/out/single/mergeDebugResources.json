@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_circle_on.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/circle_on.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/layout_activity_main.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/layout/activity_main.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_ic_launcher_background.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/layout_activity_whitelist.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/layout/activity_whitelist.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_card_bg.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/card_bg.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_btn_outline.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/btn_outline.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_btn_teal.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/btn_teal.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_circle_off.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/circle_off.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_circle_warn.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/circle_warn.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "pk.techtonic.batterybooster.app-debug-31:/drawable_banner_bg.xml.flat",
+        "source": "pk.techtonic.batterybooster.app-main-33:/drawable/banner_bg.xml"
+    }
+]
